@@ -12,75 +12,54 @@ Supported browsers
 
 *Palantir* was tested on [Mozilla Firefox](https://www.mozilla.org/en-US/), [Safari](http://www.apple.com/safari/) and [Opera](http://www.opera.com/). [Google Chrome](https://www.google.com/chrome/) is explicitly **not supported** (not for a lack of trying 👎 ).
 
- 
-Configure Maven
+Features
 ---------------
+_NOTE: This is a very preliminary alpha release with only a limited number of features. The list will be updated with any additions as the implementation progresses._
 
-If you have not yet done so, you must [Configure Maven](https://maven.apache.org/guides/mini/guide-configuring-maven.html) before building and deploying or running any tests.
+_All provided features are accessible via the left-hand sidebar menu._
 
+#### Samples
+---
 
-Start WildFly AS 9 with the Web Profile
--------------------------
+##### Samples page
 
-1. Open a command line and navigate to the root of the WildFly server directory.
-2. The following shows the command line to start the server with the web profile:
+The *Samples* section gives you an overview of all available samples with meta-information. This meta-information is currently fetched from the [VBCF-Queue](http://ngs.vbcf.ac.at/), so anything you enter there will be propagated to the database on demand.
 
-        For Linux:   ./bin/standalone.sh
-        For Windows: \bin\standalone.bat
-        
-Setup MySQL datasource on WildFly AS 9
--------------------------
+##### Edit page
 
-The application server needs to have a configured JTA MySQL datasource containing the processed data import from [palantir-importer](https://github.com/t-neumann/palantir-importer) as well as the installed MySQL connector.
+On the bottom of the Sample-list you will find an *edit* Button. This allows you to edit meta-information of any of the samples. A click on the right-hand search button would erase all changes you made and replace them with the default information loaded from the VBCF-Queue from this sample.
 
-After setup, configure the datasource in persistence.xml accordingly.
- 
-Build and Deploy the Quickstart
--------------------------
+##### Reference page
 
-_NOTE: The following build command assumes you have configured your Maven user settings. If you have not, you must include Maven setting arguments on the command line._
+Clicking on any of the samples directs you to the reference page. Here you will see for which references, count data is available.
 
-1. Make sure you have started the WildFly Server as described above.
-2. Open a command line and navigate to the root directory of palantir.
-3. Type this command to build and deploy the archive:
+##### Gene page
 
-        mvn clean package org.wildfly.plugins:wildfly-maven-plugin:deploy
+The final page of the samples process is the genes page. This page contains count information as well as count transformations such as RPKM and TPM. The genes field let's you search for genes, all remaining columns can also be sorted on top. The search results and the entire table can be exported as *csv*, *pdf* and *xls* files by the corresponding export icons on top of the table / at the bottom, respectively.
 
-4. This will deploy `target/palantir.war` to the running instance of the server.
- 
+#### Experiments
+---
+_NOTE: This is only a mockup implementation so far not leading to any persisted results. It is used to demonstrate a mechanism how grouping samples could work._
 
-Access the application 
----------------------
+##### Samples page
 
-The application will be running at the following URL: <http://localhost:8080/palantir/>.
+This page again displays all samples and let's you multi-select (holding STRG / COMMAND while clicking) samples you want to group into an experiment. 
 
+##### Reference page
 
-Undeploy the Archive
---------------------
+This page again displays all available count data with references used for the samples. You can again multi-select your desired count data, but only proceed if all of the selected references are identical. 
 
-1. Make sure you have started the JBoss Server as described above.
-2. Open a command line and navigate to the root directory of this palantir.
-3. When you are finished testing, type this command to undeploy the archive:
+##### Description page
 
-        mvn org.wildfly.plugins:wildfly-maven-plugin:undeploy
+This page summarizes the samples and count data with references you have selected. It will ask you to name the experiment and give a description before submitting the information. _NOTE: Nothing will happen if you click submit except for an info message._
 
+#### Genes
+---
 
-Run the Arquillian Tests 
--------------------------
+##### Selection page
 
-Palantir also provides Arquillian tests. By default, these tests are configured to be skipped as Arquillian tests require the use of a container. 
+On the selection page, you will first have to select which reference you want to query. Once you have clicked a reference, all available genes will be loaded into the table below. Now you can select any gene you want and click it.
 
-1. Make sure you have started the WildFly Server as described above.
-2. Open a command line and navigate to the root directory of this palantir.
-3. Type the following command to run the test goal with the following profile activated:
+##### Result page
 
-        mvn clean test -Parq-wildfly-remote
-
-
-Debug the Application
-------------------------------------
-
-If you want to debug the source code or look at the Javadocs of any library in the project, run either of the following commands to pull them into your local repository. The IDE should then detect them.
-
-    mvn dependency:sources
-    mvn dependency:resolve -Dclassifier=javadoc
+This page will now list for all samples counted on this reference the respective count data and transformations. Again the table can be exported as *csv*, *pdf* and *xls* files.
